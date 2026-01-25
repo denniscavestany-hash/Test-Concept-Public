@@ -10,3 +10,4 @@ General instructions for AI agents working in this repository.
 - Test thoroughly before committing
 - Keep changes focused and minimal
 - Review code before pushing
+- Always reference files in .copilot/context and docs/architecture before making major changes
