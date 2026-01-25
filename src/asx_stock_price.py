@@ -20,7 +20,8 @@ HISTORICAL_PERIOD = "5d"  # Fetch last 5 days to ensure we capture the most rece
 def validate_asx_code(code):
     """
     Validate ASX stock code format.
-    ASX codes are typically 3 letters (can be 1-3 for some stocks).
+    ASX codes are 3 letters for ordinary shares, but can be 4-6 letters
+    for special securities (options, rights, hybrids, preference shares, etc.).
     
     Args:
         code: Stock code string to validate
@@ -30,8 +31,8 @@ def validate_asx_code(code):
     """
     if not code:
         return False
-    # ASX codes are typically 1-3 uppercase letters
-    pattern = r'^[A-Z]{1,3}$'
+    # ASX codes are 1-6 uppercase letters (no numbers or special characters)
+    pattern = r'^[A-Z]{1,6}$'
     return bool(re.match(pattern, code.upper()))
 
 
@@ -46,6 +47,11 @@ def get_asx_closing_price(stock_code):
         dict: Dictionary containing 'code', 'date', 'price', and 'currency'
         None: If data cannot be retrieved
     """
+    # Validate input
+    if not validate_asx_code(stock_code):
+        print(f"Error: Invalid ASX stock code '{stock_code}'", file=sys.stderr)
+        return None
+    
     # Yahoo Finance requires .AX suffix for ASX stocks
     ticker_symbol = f"{stock_code.upper()}.AX"
     
@@ -63,9 +69,15 @@ def get_asx_closing_price(stock_code):
         last_date = hist.index[-1]
         last_close = hist['Close'].iloc[-1]
         
-        # Get currency from ticker info
-        info = ticker.info
-        currency = info.get('currency', 'AUD')
+        # Get currency from ticker info (with fallback to AUD)
+        currency = 'AUD'  # Default for ASX stocks
+        try:
+            info = ticker.info
+            if info and 'currency' in info:
+                currency = info.get('currency', 'AUD')
+        except Exception:
+            # If ticker.info fails, use default currency
+            pass
         
         return {
             'code': stock_code.upper(),
@@ -112,7 +124,7 @@ def main():
             
         # Validate input
         if not validate_asx_code(stock_code):
-            print("❌ Invalid ASX code format. Please enter 1-3 uppercase letters (e.g., BHP, CBA, CSL)")
+            print("❌ Invalid ASX code format. Please enter 1-6 uppercase letters (e.g., BHP, CBA, CSL, WOWHA)")
             continue
             
         print(f"\n⏳ Fetching data for {stock_code.upper()}...")
