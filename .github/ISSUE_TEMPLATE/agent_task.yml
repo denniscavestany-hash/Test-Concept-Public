@@ -1,0 +1,47 @@
+name: Agent Task
+description: Request an AI agent to perform a task
+title: "[Agent]: "
+labels: ["agent-task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Request an AI agent to perform a specific task.
+  
+  - type: textarea
+    id: task
+    attributes:
+      label: Task Description
+      description: What should the agent do?
+      placeholder: Describe the task...
+    validations:
+      required: true
+  
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Any context the agent needs
+      placeholder: Provide relevant context...
+    validations:
+      required: true
+  
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+    validations:
+      required: true
+  
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: How will we know when this is done?
+      placeholder: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
