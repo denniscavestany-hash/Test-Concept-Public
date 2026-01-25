@@ -103,7 +103,7 @@ def display_result(result):
     print("="*50)
     print(f"ASX Code: {result['code']}")
     print(f"Date: {result['date']}")
-    print(f"Closing Price: ${result['price']} {result['currency']}")
+    print(f"Previous Close: ${result['price']} {result['currency']}")
     print("="*50 + "\n")
 
 
