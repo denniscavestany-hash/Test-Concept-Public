@@ -13,6 +13,9 @@ except ImportError:
     print("Error: yfinance library not installed. Please run: pip install yfinance")
     sys.exit(1)
 
+# Constants
+HISTORICAL_PERIOD = "5d"  # Fetch last 5 days to ensure we capture the most recent trading day
+
 
 def validate_asx_code(code):
     """
@@ -51,7 +54,7 @@ def get_asx_closing_price(stock_code):
         ticker = yf.Ticker(ticker_symbol)
         
         # Get historical data (last 5 days to ensure we get the most recent trading day)
-        hist = ticker.history(period="5d")
+        hist = ticker.history(period=HISTORICAL_PERIOD)
         
         if hist.empty:
             return None
