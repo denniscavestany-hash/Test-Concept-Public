@@ -1,0 +1,2 @@
+# Python dependencies for ASX Stock Price Agent
+yfinance>=0.2.32
