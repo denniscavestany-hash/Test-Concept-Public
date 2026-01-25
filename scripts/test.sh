@@ -7,8 +7,11 @@ set -e
 echo "Running tests..."
 
 # Run unit tests
-# TODO: Add test command (e.g., npm test, pytest, etc.)
+# Run Python unit tests
 echo "Running unit tests..."
+if [ -d tests ] && [ -n "$(find tests -name 'test_*.py' 2>/dev/null)" ]; then
+    python3 -m unittest discover -s tests -p 'test_*.py' -v
+fi
 
 # Run integration tests
 # TODO: Add integration test command

@@ -7,8 +7,11 @@ set -e
 echo "Starting setup..."
 
 # Install dependencies
-# TODO: Add package manager commands (npm install, pip install, etc.)
-echo "Installing dependencies..."
+# Install Python dependencies
+echo "Installing Python dependencies..."
+if [ -f requirements.txt ]; then
+    pip install -r requirements.txt
+fi
 
 # Setup environment
 # TODO: Copy .env.example to .env if needed
