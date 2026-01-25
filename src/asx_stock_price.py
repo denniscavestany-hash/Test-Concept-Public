@@ -7,7 +7,6 @@ Retrieves the most recent previous trading day's closing price for ASX stocks.
 import re
 import sys
 import logging
-from datetime import datetime
 try:
     import yfinance as yf
     # Suppress yfinance logging output for cleaner user experience
