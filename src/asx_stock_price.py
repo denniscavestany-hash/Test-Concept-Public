@@ -6,9 +6,11 @@ Retrieves the most recent previous trading day's closing price for ASX stocks.
 
 import re
 import sys
-from datetime import datetime
+import logging
 try:
     import yfinance as yf
+    # Suppress yfinance logging output for cleaner user experience
+    logging.getLogger('yfinance').setLevel(logging.CRITICAL)
 except ImportError:
     print("Error: yfinance library not installed. Please run: pip install yfinance")
     sys.exit(1)
@@ -103,7 +105,7 @@ def display_result(result):
     print("="*50)
     print(f"ASX Code: {result['code']}")
     print(f"Date: {result['date']}")
-    print(f"Closing Price: ${result['price']} {result['currency']}")
+    print(f"Previous Close: ${result['price']} {result['currency']}")
     print("="*50 + "\n")
 
 
